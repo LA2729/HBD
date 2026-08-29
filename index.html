@@ -456,6 +456,8 @@
 
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
+  <audio id="bgSong" src="LTDN.mp3" preload="auto"></audio>
+
 <script>
   const envelope = document.getElementById('envelope');
   const sealBtn = document.getElementById('sealBtn');
@@ -464,6 +466,7 @@
   const cardOverlay = document.getElementById('cardOverlay');
   const hintText = document.getElementById('hintText');
   const confettiLayer = document.getElementById('confettiLayer');
+  const bgSong = document.getElementById('bgSong');
 
   let opened = false;
   let revealed = false;
@@ -482,6 +485,10 @@
     cardOverlay.classList.add('show');
     cardOverlay.setAttribute('aria-hidden', 'false');
     burstConfetti();
+    bgSong.currentTime = 0;
+    bgSong.play().catch(() => {
+      /* si el navegador bloquea el autoplay, no pasa nada: la carta se ve igual */
+    });
   }
 
   sealBtn.addEventListener('click', openEnvelope);
