@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Gamaliel — Feliz Cumpleaños, Papá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700;9..144,900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0B1730;
+    --navy:#14213D;
+    --navy-soft:#1E2E52;
+    --gold:#CBA135;
+    --gold-light:#E9CD7C;
+    --gold-dim:#8C6F26;
+    --cream:#FBF3E3;
+    --cream-dim:#F0E4C8;
+    --coral:#E5734A;
+    --ink:#2B2118;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:radial-gradient(120% 90% at 50% 0%, var(--navy) 0%, var(--navy-deep) 65%, #070D1C 100%);
+    font-family:'Nunito Sans', sans-serif;
+    color:var(--cream);
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+  }
+
+  /* ---------- ambient starfield ---------- */
+  .sky{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(233,205,124,.55), transparent),
+      radial-gradient(1.5px 1.5px at 78% 12%, rgba(233,205,124,.4), transparent),
+      radial-gradient(1px 1px at 32% 62%, rgba(251,243,227,.35), transparent),
+      radial-gradient(1.5px 1.5px at 88% 72%, rgba(233,205,124,.45), transparent),
+      radial-gradient(1px 1px at 55% 85%, rgba(251,243,227,.3), transparent),
+      radial-gradient(1px 1px at 65% 35%, rgba(251,243,227,.3), transparent),
+      radial-gradient(1.5px 1.5px at 6% 80%, rgba(233,205,124,.4), transparent);
+    background-repeat:no-repeat;
+    animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:.6;} to{opacity:1;} }
+
+  /* ---------- stage / prelude ---------- */
+  main#stage{
+    position:relative;
+    z-index:1;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:8vh 6vw 6vh;
+    text-align:center;
+    transition:opacity .6s ease, filter .6s ease, transform .6s ease;
+  }
+  main#stage.hide{
+    opacity:0;
+    filter:blur(6px);
+    transform:scale(.96);
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:.7rem;
+    color:var(--gold-light);
+    margin:0 0 .6rem;
+    font-weight:700;
+  }
+  .dad-name{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-style:italic;
+    font-size:clamp(2.6rem, 10vw, 4rem);
+    margin:0 0 1.6rem;
+    color:var(--cream);
+    text-shadow:0 0 40px rgba(203,161,53,.25);
+  }
+  .hint{
+    margin-top:2.1rem;
+    font-size:.85rem;
+    color:var(--cream-dim);
+    opacity:.75;
+    letter-spacing:.02em;
+    transition:opacity .3s ease;
+  }
+
+  /* ---------- envelope ---------- */
+  .envelope{
+    position:relative;
+    width:min(78vw, 300px);
+    aspect-ratio: 3 / 2;
+    perspective:1400px;
+  }
+
+  .env-back{
+    position:absolute;
+    inset:0;
+    border-radius:10px;
+    background:linear-gradient(160deg, var(--cream) 0%, var(--cream-dim) 100%);
+    box-shadow:0 25px 50px -12px rgba(0,0,0,.55), 0 0 0 1px rgba(203,161,53,.35);
+  }
+
+  .letter{
+    position:absolute;
+    left:6%;
+    right:6%;
+    top:-2%;
+    height:88%;
+    background:var(--cream);
+    border-radius:6px;
+    box-shadow:0 -6px 18px rgba(0,0,0,.2), 0 0 0 1px rgba(203,161,53,.25);
+    transform:translateY(2%);
+    transition:transform .8s cubic-bezier(.2,.9,.25,1);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding-bottom:10%;
+    cursor:pointer;
+    z-index:2;
+  }
+  .letter::before{
+    content:"";
+    position:absolute;
+    top:10%;
+    left:12%;
+    right:12%;
+    height:2px;
+    background:repeating-linear-gradient(to right, var(--gold-dim) 0 10px, transparent 10px 18px);
+    opacity:.5;
+  }
+  .letter::after{
+    content:"";
+    position:absolute;
+    top:20%;
+    left:12%;
+    right:30%;
+    height:2px;
+    background:repeating-linear-gradient(to right, var(--gold-dim) 0 10px, transparent 10px 18px);
+    opacity:.35;
+  }
+  .letter-peek{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:.8rem;
+    color:var(--gold-dim);
+    opacity:0;
+    transition:opacity .4s ease .3s;
+  }
+  .envelope.open .letter{
+    transform:translateY(-42%);
+  }
+  .envelope.open .letter-peek{
+    opacity:.85;
+  }
+
+  .env-front{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:52%;
+    background:linear-gradient(160deg, var(--cream-dim) 0%, var(--cream) 100%);
+    border-radius:0 0 10px 10px;
+    clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    z-index:3;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .env-front::before, .env-front::after{
+    content:"";
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-top:56px solid var(--cream-dim);
+  }
+  .env-front::before{
+    left:0;
+    border-left:0 solid transparent;
+    border-right:75px solid transparent;
+  }
+  .env-front::after{
+    right:0;
+    border-right:0 solid transparent;
+    border-left:75px solid transparent;
+  }
+
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:55%;
+    clip-path:polygon(0 0, 100% 0, 50% 92%);
+    background:linear-gradient(200deg, var(--cream) 10%, var(--cream-dim) 100%);
+    transform-origin:top center;
+    transform-style:preserve-3d;
+    transition:transform .9s cubic-bezier(.2,.9,.25,1);
+    z-index:4;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .envelope.open .env-flap{
+    transform:rotateX(-172deg);
+    z-index:1;
+  }
+
+  .seal{
+    position:absolute;
+    top:50.6%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 55%, var(--gold-dim) 100%);
+    box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25), inset 0 2px 3px rgba(255,255,255,.4);
+    color:var(--navy-deep);
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-style:italic;
+    font-size:1.5rem;
+    cursor:pointer;
+    z-index:5;
+    transition:transform .5s cubic-bezier(.34,1.56,.64,1), opacity .4s ease .1s;
+    animation:pulse-seal 2.4s ease-in-out infinite;
+  }
+  .seal:focus-visible{ outline:3px solid var(--gold-light); outline-offset:3px; }
+  @keyframes pulse-seal{
+    0%,100%{ box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25), inset 0 2px 3px rgba(255,255,255,.4), 0 0 0 0 rgba(203,161,53,.4);}
+    50%{ box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25), inset 0 2px 3px rgba(255,255,255,.4), 0 0 0 10px rgba(203,161,53,0);}
+  }
+  .envelope.open .seal{
+    transform:translate(-50%, -50%) scale(0) rotate(35deg);
+    opacity:0;
+    pointer-events:none;
+  }
+
+  /* ---------- the reveal card ---------- */
+  .card-overlay{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:5vh 5vw;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .5s ease;
+    background:radial-gradient(120% 90% at 50% 0%, var(--navy) 0%, var(--navy-deep) 65%, #070D1C 100%);
+    overflow-y:auto;
+  }
+  .card-overlay.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .card{
+    position:relative;
+    max-width:420px;
+    width:100%;
+    margin:auto;
+    background:linear-gradient(175deg, var(--cream) 0%, var(--cream-dim) 100%);
+    color:var(--ink);
+    border-radius:14px;
+    padding:2.6rem 1.9rem 2.3rem;
+    text-align:center;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(203,161,53,.4);
+    transform:translateY(24px) scale(.94);
+    opacity:0;
+    transition:transform .7s cubic-bezier(.2,.9,.25,1), opacity .7s ease;
+  }
+  .card-overlay.show .card{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+
+  .card-ornament{
+    height:14px;
+    margin:0 auto 1rem;
+    width:70%;
+    background:
+      repeating-linear-gradient(to right, transparent 0 6px, var(--gold) 6px 8px, transparent 8px 14px);
+    opacity:.55;
+  }
+  .card-ornament.bottom{ margin:1.4rem auto 0; }
+
+  .card-eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:.68rem;
+    font-weight:700;
+    color:var(--gold-dim);
+    margin:0 0 .7rem;
+  }
+  .card-title{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-style:italic;
+    font-size:clamp(1.9rem, 8vw, 2.5rem);
+    line-height:1.15;
+    margin:0 0 1.1rem;
+    color:var(--navy);
+  }
+  .card-body{
+    font-size:.98rem;
+    line-height:1.65;
+    color:#4A3F2E;
+    margin:0 0 1.6rem;
+  }
+
+  .voucher{
+    position:relative;
+    margin:0 0 1.7rem;
+    padding:1.4rem 1rem 1.3rem;
+    border-radius:10px;
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--cream);
+    box-shadow:inset 0 0 0 1px rgba(203,161,53,.5);
+  }
+  .voucher::before, .voucher::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:18px;
+    height:18px;
+    background:var(--cream);
+    border-radius:50%;
+    transform:translateY(-50%);
+  }
+  .voucher::before{ left:-9px; }
+  .voucher::after{ right:-9px; }
+  .voucher-label{
+    text-transform:uppercase;
+    letter-spacing:.2em;
+    font-size:.68rem;
+    font-weight:700;
+    color:var(--gold-light);
+    margin:0 0 .5rem;
+  }
+  .voucher-item{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(1.35rem, 6vw, 1.7rem);
+    margin:0 0 .4rem;
+  }
+  .voucher-sub{
+    font-size:.82rem;
+    color:var(--cream-dim);
+    margin:0;
+    opacity:.85;
+  }
+
+  .card-signoff{
+    font-size:.9rem;
+    line-height:1.6;
+    color:#4A3F2E;
+    margin:0;
+  }
+  .card-signoff strong{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--navy);
+    font-size:1.05rem;
+  }
+
+  /* ---------- confetti ---------- */
+  .confetti-layer{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .confetto{
+    position:absolute;
+    top:-5vh;
+    border-radius:2px;
+    opacity:.95;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(112vh) rotate(var(--rot)); opacity:.2; }
+  }
+
+  .sr-only{
+    position:absolute; width:1px; height:1px;
+    padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky" aria-hidden="true"></div>
+
+  <main id="stage">
+    <div class="prelude">
+      <p class="eyebrow">Un regalo para</p>
+      <h1 class="dad-name">Gamaliel</h1>
+    </div>
+
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter" id="letter" role="button" tabindex="0" aria-label="Abrir la carta">
+        <span class="letter-peek">Toca la carta para leerla</span>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap" id="flap"></div>
+      <button class="seal" id="sealBtn" aria-label="Romper el sello y abrir el sobre">G</button>
+    </div>
+
+    <p class="hint" id="hintText">Presiona el sello dorado para abrir tu sobre</p>
+  </main>
+
+  <div class="card-overlay" id="cardOverlay" aria-hidden="true">
+    <div class="card" id="card">
+      <div class="card-ornament top" aria-hidden="true"></div>
+      <p class="card-eyebrow">56 años · con todo nuestro cariño</p>
+      <h2 class="card-title">¡Feliz<br>Cumpleaños, Papá!</h2>
+      <p class="card-body">
+        ¡¡PAPÁ!!, hoy celebramos 56 años de tu vida y todo lo que has sido para nosotras; papá guerrero que nunca se ha rendido, papá duro pero de corazón enorme, ese que quizá no siempre demuestra su amor con palabras, pero que lo demuestra estando presente cada vez que lo necesitamos.
+      </p>
+      <p class="card-body">
+        Queremos que esté año empiece con  algo que te acompañe todos los días.
+      </p>
+
+      <div class="voucher">
+        <p class="voucher-label">Vale por</p>
+        <p class="voucher-item">Un celular nuevo 📱</p>
+        <p class="voucher-sub">Por ser el mejor papá del mundo</p>
+      </div>
+
+      <p class="card-signoff">
+        Con todo nuestro amor,<br>
+        <strong>Janett &amp; Adriana</strong>
+      </p>
+      <div class="card-ornament bottom" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const sealBtn = document.getElementById('sealBtn');
+  const letter = document.getElementById('letter');
+  const stage = document.getElementById('stage');
+  const cardOverlay = document.getElementById('cardOverlay');
+  const hintText = document.getElementById('hintText');
+  const confettiLayer = document.getElementById('confettiLayer');
+
+  let opened = false;
+  let revealed = false;
+
+  function openEnvelope(){
+    if(opened) return;
+    opened = true;
+    envelope.classList.add('open');
+    hintText.textContent = 'Toca la carta para leerla';
+  }
+
+  function revealCard(){
+    if(!opened || revealed) return;
+    revealed = true;
+    stage.classList.add('hide');
+    cardOverlay.classList.add('show');
+    cardOverlay.setAttribute('aria-hidden', 'false');
+    burstConfetti();
+  }
+
+  sealBtn.addEventListener('click', openEnvelope);
+  sealBtn.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEnvelope(); }
+  });
+
+  letter.addEventListener('click', revealCard);
+  letter.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); revealCard(); }
+  });
+
+  function burstConfetti(){
+    const colors = ['#CBA135', '#E9CD7C', '#FBF3E3', '#E5734A'];
+    const count = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 60;
+
+    for(let i = 0; i < count; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetto';
+      const size = 6 + Math.random() * 6;
+      piece.style.width = size + 'px';
+      piece.style.height = (size * 0.4) + 'px';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      const duration = 3 + Math.random() * 2.5;
+      piece.style.animationDuration = duration + 's';
+      piece.style.animationDelay = (Math.random() * 0.6) + 's';
+      confettiLayer.appendChild(piece);
+      setTimeout(() => piece.remove(), (duration + 1) * 1000);
+    }
+  }
+</script>
+</body>
+</html>
